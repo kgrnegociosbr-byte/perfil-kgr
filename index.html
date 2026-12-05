@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap">
 <style>
-:root{--pet:#0F4C5C;--ver:#2E9E5B;--graf:#2B2F36;--cinza:#F2F5F7;--linha:#DDE3E8;--amb:#E8A317;--d:#0F4C5C;--i:#2E9E5B;--s:#5B8DB8;--c:#7A8791;color-scheme:light}
+:root{--pet:#0F4C5C;--ver:#2E9E5B;--graf:#2B2F36;--cinza:#F2F5F7;--linha:#DDE3E8;--amb:#E8A317;--d:#C0392B;--i:#F2B705;--s:#2E9E5B;--c:#2F6DB5;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--graf);font:400 16px/1.55 "Open Sans",Calibri,sans-serif}
 h1,h2,h3{font-family:Montserrat,Calibri,sans-serif;color:var(--pet);margin:0 0 .5rem;line-height:1.25}
@@ -349,7 +349,10 @@ var EMAIL_KGR="kgr.negocios.br@gmail.com";
 /* Cole entre as aspas a URL do aplicativo da web do Google Apps Script para ativar o envio automático */
 var ENDPOINT="https://script.google.com/macros/s/AKfycbzY4VOf-_IB9liNc6-7iyb8aQw4MfcfI0w3xC2BSiQKnyVq3S75tZcJa-B7dmDmLSMuPQ/exec";
 var PET=[15,76,92],VER=[46,158,91],GRAF=[43,47,54],CINZA=[242,245,247],AMB=[232,163,23],BRANCO=[255,255,255],AZ=[91,141,184],CZ=[122,135,145];
-var FCOR={D:PET,I:VER,S:AZ,C:CZ};
+var FCOR={D:[192,57,43],I:[242,183,5],S:[46,158,91],C:[47,109,181]};
+var FTX={D:[192,57,43],I:[168,118,0],S:[46,158,91],C:[47,109,181]};
+var FTXC={D:"#C0392B",I:"#A87600",S:"#2E9E5B",C:"#2F6DB5"};
+function ord(o){return F.slice().sort(function(a,b){return (o[b]-o[a])||(F.indexOf(a)-F.indexOf(b))})}
 var CV=document.createElement("canvas").getContext("2d");
 function sw(t,size,bold){CV.font=(bold?"bold ":"")+size+"px Arial, Helvetica, sans-serif";return CV.measureText(t).width*1.03}
 function clean(t){return String(t).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"?")}
@@ -377,13 +380,19 @@ Doc.prototype.para=function(s,o){o=o||{};var size=o.size||10,x=o.x||this.M,w=o.w
  this.y-=(o.gap===undefined?4:o.gap)};
 Doc.prototype.h1=function(s){this.ensure(40);this.y-=6;this.para(s,{size:19,bold:true,color:PET,gap:6})};
 Doc.prototype.h2=function(s){this.ensure(70);this.y-=10;this.para(s,{size:13,bold:true,color:PET,gap:4})};
+Doc.prototype.dual=function(tl,ol,vl,tr,or_,vr,light){this.ensure(24+ol.length*22+8);
+ var gap=26,cw=(this.cw-gap)/2,lw=74,vw=34,bw=cw-lw-vw-8,self=this;
+ function col(x0,t,o,v,lt){self.text(x0,self.y-12,t,10.5,true,PET);var yy=self.y-34;
+  o.forEach(function(f){var ratio=Math.min(1,v[f]/40),c=lt?mixc(FCOR[f],BRANCO,.5):FCOR[f];
+   self.text(x0,yy+2,NOME[f],9.5,true,FTX[f]);self.rect(x0+lw,yy,bw,10,CINZA);self.rect(x0+lw,yy,Math.max(1,bw*ratio),10,c);self.text(x0+lw+bw+6,yy+1,fmt(v[f])+"%",9,false);yy-=22})}
+ col(this.M,tl,ol,vl,false);col(this.M+cw+gap,tr,or_,vr,true);this.y-=24+ol.length*22};
 Doc.prototype.h3=function(s){this.ensure(48);this.y-=4;this.para(s,{size:10.5,bold:true,gap:2})};
 Doc.prototype.bullets=function(a,size){var self=this;size=size||10;a.forEach(function(t){
  var lines=self.wrap(t,size,false,self.cw-14),lh=size*1.45;
  lines.forEach(function(ln,k){self.ensure(lh);self.y-=lh;if(!k)self.text(self.M+2,self.y+size*0.28,"-",size,true,PET);self.text(self.M+14,self.y+size*0.28,ln,size,false)});
  self.y-=2});this.y-=2};
-Doc.prototype.bar=function(label,pct,c,val,bold){this.ensure(20);this.y-=17;
- this.text(this.M,this.y+3,label,10,bold!==false,bold===false?CMUTE:undefined);
+Doc.prototype.bar=function(label,pct,c,val,bold,lc){this.ensure(20);this.y-=17;
+ this.text(this.M,this.y+3,label,10,bold!==false,bold===false?CMUTE:lc);
  var x=this.M+190,w=190;this.rect(x,this.y,w,10,CINZA);this.rect(x,this.y,Math.max(1,w*Math.min(1,pct/40)),10,c);
  this.text(x+w+8,this.y+2,val,9.5,false);this.y-=3};
 Doc.prototype.table=function(widths,head,rows,size){
@@ -446,7 +455,7 @@ function buildResumo(){var c=ctx(),r=c.r,d=new Doc();
  d.h2("Em resumo");d.para(c.resumo.replace("O estilo predominante","Seu estilo predominante").replace("é o ","é o "),{});
  d.para(c.P.essencia,{bold:true});
  d.h2("Seu perfil por fator (dia a dia)");
- F.forEach(function(f){d.bar(NOME[f]+" ("+f+") | "+LID[f],r.pn[f],FCOR[f],fmt(r.pn[f])+"% | "+lvl(r.pn[f]))});
+ ord(r.pn).forEach(function(f){d.bar(NOME[f]+" ("+f+") | "+LID[f],r.pn[f],FCOR[f],fmt(r.pn[f])+"% | "+lvl(r.pn[f]),true,FTX[f])});
  d.para("Média esperada: 25%. Cada fator mostra uma tendência, e todos os perfis têm valor.",{size:8.5,color:[93,102,112]});
  d.h2("Estilo de liderança: "+LID[c.p1]);
  d.h3("Pontos fortes");d.bullets(c.P.fortes);
@@ -510,12 +519,12 @@ function buildAnalitico(){var c=ctx(),r=c.r,d=new Doc(),P=c.P,Q=c.Q;
  d.ensure(78);var top=d.y,bx=(d.cw-16)/3;
  [["1º predominante",NOME[c.p1]+" ("+c.p1+")",fmt(r.pn[c.p1])+"% | "+lvl(r.pn[c.p1])],
   ["2º predominante",NOME[c.p2]+" ("+c.p2+")",fmt(r.pn[c.p2])+"% | "+lvl(r.pn[c.p2])],
-  ["Combinação",PERFNAME[c.p1]+" + "+PERFNAME[c.p2],"Estilo "+LID[c.p1].toLowerCase()+", apoio "+LID[c.p2].toLowerCase()]].forEach(function(t,k){
-  var x=d.M+k*(bx+8);d.rect(x,top-62,bx,62,CINZA);d.text(x+8,top-16,t[0],8.5,false,CMUTE);d.text(x+8,top-33,t[1],11,true,PET);d.text(x+8,top-49,t[2],8.5,false)});
+  ["Combinação","","Estilo "+LID[c.p1].toLowerCase()+", apoio "+LID[c.p2].toLowerCase()]].forEach(function(t,k){
+  var x=d.M+k*(bx+8);d.rect(x,top-62,bx,62,CINZA);d.text(x+8,top-16,t[0],8.5,false,CMUTE);d.text(x+8,top-33,t[1],11,true,k<2?FTX[[c.p1,c.p2][k]]:PET);if(k<2)d.rect(x,top-3,bx,3,FCOR[[c.p1,c.p2][k]]);d.text(x+8,top-49,t[2],8.5,false)});
+ var cx0=d.M+2*(bx+8)+8;d.text(cx0,top-33,PERFNAME[c.p1],11,true,FTX[c.p1]);var w1=sw(clean(PERFNAME[c.p1]),11,true);d.text(cx0+w1,top-33," + ",11,true,PET);d.text(cx0+w1+sw(" + ",11,true),top-33,PERFNAME[c.p2],11,true,FTX[c.p2]);
  d.y=top-72;
- F.forEach(function(f){d.bar(NOME[f]+" ("+f+") | dia a dia",r.pn[f],FCOR[f],fmt(r.pn[f])+"% | "+lvl(r.pn[f]));
-  d.bar("sob pressão",r.pp[f],mixc(FCOR[f],BRANCO,.5),fmt(r.pp[f])+"%",false)});
- d.para("Média esperada: 25% por fator. Percentual do total de pontos distribuídos em cada momento.",{size:8,color:CMUTE});
+ d.dual("Dia a dia",ord(r.pn),r.pn,"Sob pressão",ord(r.pp),r.pp);
+ d.para("Média esperada: 25% por fator. Percentual do total de pontos distribuídos em cada momento. Barras mais claras: comportamento sob pressão.",{size:8,color:CMUTE});
  d.h2("2. Resumo executivo");
  d.para(c.resumo+" "+P.essencia);
  d.h3("Recomendações prioritárias");d.bullets(P.mentoria);
@@ -603,7 +612,7 @@ function toRes(){var c=ctx(),r=c.r,P=c.P,nome=c.nome;
  var h='<div class="card soft"><div class="note">Resumo de</div><h1>'+esc(nome)+'</h1><div class="note">'+[S.info.cargo,S.info.empresa].filter(Boolean).map(esc).join(" | ")+'</div></div>';
  h+='<div class="card"><h2>Seu estilo: '+LID[c.p1].toLowerCase()+', com apoio '+LID[c.p2].toLowerCase()+'</h2><p>'+esc(c.resumo.replace("O estilo predominante de liderança","Seu estilo predominante"))+'</p><p><b>'+esc(P.essencia)+'</b></p></div>';
  h+='<div class="card"><h2>Seu perfil por fator</h2><p class="note">Percentual dos pontos distribuídos no dia a dia. A média esperada é 25%. Todos os perfis têm valor.</p>';
- F.forEach(function(f){h+='<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-weight:600"><span>'+NOME[f]+' ('+f+') | '+LID[f]+'</span><span>'+lvl(r.pn[f])+'</span></div>'+bar(r.pn[f],COR[f],"Dia a dia",1)+'</div>'});
+ ord(r.pn).forEach(function(f){h+='<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-weight:600"><span style="color:'+FTXC[f]+'">'+NOME[f]+' ('+f+') | '+LID[f]+'</span><span>'+lvl(r.pn[f])+'</span></div>'+bar(r.pn[f],COR[f],"Dia a dia",1)+'</div>'});
  h+='</div>';
  h+='<div class="card"><h2>Seus pontos fortes e de atenção</h2><div class="row" style="align-items:flex-start"><div style="flex:1 1 260px"><h3>Pontos fortes</h3><ul class="clean">'+P.fortes.map(li).join("")+'</ul><h3 style="margin-top:12px">O que mais motiva</h3><p style="margin:0">'+esc(P.motiva)+'</p></div><div style="flex:1 1 260px"><h3>Pontos de atenção</h3><ul class="clean">'+P.atencao.map(li).join("")+'</ul><h3 style="margin-top:12px">Como receber feedback</h3><p style="margin:0">'+esc(P.feedback)+'</p></div></div></div>';
  var ml=S.info.email?mail(S.info.email,"Meu resumo de perfil de liderança (KGR)",textoResumo()):mail("","Meu resumo de perfil de liderança (KGR)",textoResumo());
