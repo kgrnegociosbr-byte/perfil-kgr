@@ -130,6 +130,103 @@ var COMP=[
 </script>
 
 <script>
+/* ===== AMPLIAÇÃO DO INSTRUMENTO (versão piloto 1.1) ===== */
+/* blocos 21-26: o que o cargo ou ambiente espera (base do IEM) */
+B=B.concat([
+["No meu cargo atual, esperam de mim, antes de tudo…","resultados rápidos e decisões firmes","boa comunicação e capacidade de engajar pessoas","constância, cooperação e apoio à equipe","precisão, qualidade e cumprimento de normas"],
+["O ambiente em que trabalho valoriza…","ousadia e iniciativa","relacionamento e entusiasmo","estabilidade e trabalho em equipe","método e atenção a detalhes"],
+["Quando surge um problema, esperam que eu…","resolva logo e assuma a frente","mobilize as pessoas e mantenha o clima","mantenha a calma e ouça todos os lados","investigue a causa e siga o procedimento"],
+["No dia a dia, a empresa me cobra principalmente…","metas e velocidade","presença, visibilidade e networking","regularidade e lealdade ao grupo","exatidão e documentação"],
+["Para ser bem avaliado onde trabalho, preciso…","mostrar autonomia e iniciativa","ser comunicativo e carismático","ser confiável e colaborativo","ser rigoroso e organizado"],
+["O estilo de trabalho que mais se espera de mim é…","competitivo e decidido","sociável e inspirador","paciente e conciliador","analítico e disciplinado"]
+]);
+/* parte 4: autoavaliação (base do IP); o segundo valor indica item invertido */
+var LIK=[
+["Tenho orgulho do que construí na minha vida profissional.",0],
+["Confio na minha capacidade de lidar com desafios novos.",0],
+["Reconheço minhas qualidades com facilidade.",0],
+["Sinto-me valorizado pelas pessoas com quem trabalho.",0],
+["Costumo me cobrar demais quando algo dá errado.",1],
+["Com frequência duvido de que estou à altura do que esperam de mim.",1],
+["Em geral, estou satisfeito com a pessoa que sou.",0],
+["Costumo me comparar com os outros e me sentir em desvantagem.",1]
+];
+var PERFNAME={D:"Executor",I:"Comunicador",S:"Planejador",C:"Analista"};
+
+/* mapa de talentos: elipses no plano 640 x 340 (eixo horizontal: ritmo; vertical: foco) */
+var ELL=[null,[95,275,65,42],[190,205,65,30],[55,150,28,45],[100,45,80,32],[150,130,32,38],[245,125,52,38],[285,40,105,28],[500,45,70,32],[385,125,70,40],[585,140,30,50],[500,285,65,42],[350,205,55,32],[290,295,70,34]];
+var TALN=[null,"Comandante","Competidor","Administrador","Motivador","Vendedor","Diplomata","Aconselhador","Atendente","Professoral","Técnico / Analista","Especialista","Estrategista","Controlador"];
+var TALD=[null,
+"Empreendedor e independente, exigente consigo e com os outros. Assume riscos, inicia negócios e lidera com firmeza.",
+"Move-se por metas e vitórias. Tem garra, gosta de competir e costuma se especializar em áreas técnicas.",
+"Gerencia sistemas e pessoas com foco em resultado. É rápido, intenso e tem iniciativa para resolver problemas.",
+"Comunica-se com facilidade e energiza as pessoas. Vai bem em palestras, vendas e no apoio ao desenvolvimento dos outros.",
+"Vende ideias, benefícios e imagem. É independente e tem senso de urgência, e lida melhor com pessoas do que com regras e detalhes.",
+"Resolve conflitos, ouve bem e se comunica com clareza. Funciona bem em negociação, ensino e vendas consultivas.",
+"Ouve, orienta e harmoniza. Trabalha bem em equipe, em ambientes acolhedores e com pouca estrutura.",
+"Prefere relações positivas e equipes que se ajudam. Acolhe, protege e cuida das pessoas.",
+"Transmite conhecimento com clareza. Rende em funções de instrução, suporte técnico e liderança compreensiva.",
+"É autodidata e focado na execução. Especialista que lida bem com números, sistemas e estrutura, e prefere previsibilidade.",
+"Trabalha com regras e treinamento, com extrema qualidade. Forte em rotinas operacionais, contábeis e de escritório.",
+"Organiza e cria sistemas. É analítico, rápido e exigente, e vai bem em trabalhos estatísticos, fiscais e de projetos.",
+"É rápido, eficiente e disciplinado, com alto padrão de desempenho. Reservado, conduz projetos que exigem velocidade e qualidade."];
+
+/* radar: 21 competências, pesos sobre os fatores D, I, S, C */
+var C21=[
+["Agressividade",{D:.8,I:.2},"Impulso e ímpeto para perseguir objetivos, encarando desafios como disputa pessoal."],
+["Desenv. relacional",{S:.5,I:.5},"Cresce por meio das relações e se dispõe a ajudar o outro."],
+["Facilidade com mudanças",{D:.4,I:.5,S:.1},"Assimila e gosta de novos desafios e de alterações na rotina."],
+["Extroversão",{I:.7,D:.3},"Expansivo, comunicativo e sociável, socializa com facilidade."],
+["Dominância",{D:.9,I:.1},"Predisposição a assumir liderança e comando, preferindo influenciar a se subordinar."],
+["Desenv. por trabalho",{C:.5,D:.3,S:.2},"Cresce pela prática e pela execução, mais do que pelas relações."],
+["Formalidade",{C:.8,S:.2},"Preferência por regras, hierarquia e comunicação formal."],
+["Condescendência",{S:.8,I:.2},"Pondera desejos e opiniões dos outros e cede para buscar a melhor ação."],
+["Concentração",{C:.5,S:.5},"Capacidade e necessidade de foco constante, em ambiente adequado."],
+["Perfil técnico",{C:.7,D:.2,S:.1},"Aptidão para habilidades técnicas e para otimizar atividades com recursos técnicos."],
+["Exatidão",{C:.9,S:.1},"Busca precisão e correção no que faz."],
+["Detalhismo",{C:.8,S:.2},"Atenção minuciosa a fatos, planos e projetos."],
+["Perfil artístico",{I:.6,S:.2,C:.2},"Sensibilidade criativa e gosto por soluções originais e expressivas."],
+["Paciência",{S:.8,C:.2},"Tolera esperas e ritmos diferentes sem se alterar."],
+["Empatia",{S:.6,I:.4},"Compreende o sentimento do outro, colocando-se no seu lugar."],
+["Sociabilidade",{I:.8,S:.2},"Facilidade e prazer em conviver e criar vínculos."],
+["Entusiasmo",{I:.7,D:.3},"Energia e animação ao se engajar em ideias e projetos."],
+["Capacidade de sonhar",{I:.6,D:.2,S:.2},"Imaginação para visualizar futuros e possibilidades."],
+["Automotivação",{D:.6,I:.4},"Capacidade de se motivar sem depender de estímulos externos."],
+["Multitarefas",{D:.5,I:.4,C:.1},"Executa várias atividades ao mesmo tempo."],
+["Independência",{D:.7,C:.2,I:.1},"Autonomia para decidir e agir sem depender de aprovação."]];
+
+/* índices KGR: escala 0-100 em seis faixas iguais; textos por faixa (baixa, média, alta) */
+var IDX=[
+{s:"IEM",n:"IEM, índice de exigência do meio",def:"Mede o quanto o ambiente pede um comportamento diferente do natural.",
+ t:["O ambiente pede pouca mudança do jeito natural. Há conforto, e vale verificar se existem desafios suficientes para manter a motivação.","O ambiente pede ajustes moderados, o que costuma ser saudável e leva a melhorias sem muita pressão.","O ambiente pede uma mudança grande do jeito natural. Atenção ao desgaste, à queda de energia e à sensação de pressão, e vale revisar o encaixe com o cargo."]},
+{s:"IP",n:"IP, índice de positividade",def:"Mede autoimagem e autoaprovação.",
+ t:["Há sinais de autoimagem mais frágil. Vale reforçar pontos fortes na mentoria e acompanhar a autocobrança.","A autoimagem é equilibrada, com reconhecimento de qualidades e de pontos a melhorar.","A autoimagem é muito positiva e sustenta a confiança em situações novas. Vale checar se há abertura para ouvir críticas."]},
+{s:"Flex.",n:"Índice de flexibilidade",def:"Mede a facilidade de ajustar o comportamento e de absorver novas ideias.",
+ t:["Tende a defender o próprio estilo e a rejeitar mudanças sem bom embasamento. Explique o porquê e mostre o impacto antes de pedir adesão.","Ajusta o comportamento quando entende a razão da mudança, dentro de um padrão regular.","Adapta-se com facilidade, aceita novas ideias e pontos de vista e está preparado para conduzir mudanças."]},
+{s:"Energia",n:"Energia de perfil",def:"Mede a energia de manutenção da motivação e da produtividade, decorrente da mistura dos perfis.",
+ t:["Precisa se reenergizar com frequência. Acompanhe de perto, com pausas, reconhecimento e variação de tarefas.","Mantém a energia em nível regular e se beneficia de metas claras e de reconhecimento periódico.","Sustenta a motivação sem precisar de reforço constante. Cuide para não sobrecarregar a si nem o time com o seu ritmo."]},
+{s:"Incit.",n:"Incitabilidade",def:"Mede a velocidade de reação a novos estímulos.",
+ t:["Analisa antes de aderir a novos estímulos e demora mais para agir. Traz uma resposta mais lógica, e vale cuidar do tempo de reação.","Reage aos estímulos em velocidade regular, equilibrando análise e ação.","É dos primeiros a reagir a novas ideias, projetos e desafios, e contagia o grupo. Cuide para não aderir antes de avaliar."]}];
+
+/* descrição do perfil profissional: 15 dimensões, uma frase por perfil (iniciada por verbo, para compor com o perfil de apoio) */
+var DESC=[
+["Relacionando-se com os outros",{D:"Prefere uma comunicação direta e objetiva, focada em resultado, e pode parecer duro quando está com pressa.",I:"Aproxima-se das pessoas com facilidade, conversa bastante e cria vínculos rápidos.",S:"Escuta com atenção, é acolhedor e constrói relações estáveis e de confiança.",C:"Mantém uma postura reservada e formal e só se abre depois de conhecer bem as pessoas."}],
+["Habilidades básicas",{D:"Tem facilidade para decidir, assumir riscos e destravar situações paradas.",I:"Comunica-se bem, persuade e engaja pessoas em torno de ideias.",S:"Coopera, mantém a constância e sustenta o ritmo do trabalho em equipe.",C:"Analisa com rigor, planeja e entrega com qualidade e atenção a detalhes."}],
+["Fatores motivadores",{D:"Motiva-se com desafios, autonomia e metas claras.",I:"Motiva-se com reconhecimento, interação e variedade.",S:"Motiva-se com segurança, harmonia e valorização do seu envolvimento.",C:"Motiva-se com clareza de regras, tempo para analisar e reconhecimento da competência técnica."}],
+["Subcaracterísticas",{D:"Mostra-se competitivo, independente, determinado e impaciente com lentidão.",I:"Mostra-se otimista, expansivo, criativo e, por vezes, disperso.",S:"Mostra-se paciente, leal, previsível e resistente a mudanças bruscas.",C:"Mostra-se criterioso, cauteloso, perfeccionista e crítico."}],
+["Ambiente de trabalho",{D:"Rende melhor em ambientes dinâmicos, com liberdade de ação e foco em resultado.",I:"Rende melhor em ambientes animados, com troca de ideias e contato com pessoas.",S:"Rende melhor em ambientes calmos, cooperativos e com rotina definida.",C:"Rende melhor em ambientes organizados, com processos e padrões claros."}],
+["Estilo de vendas",{D:"Vende pela objetividade, fecha rápido e conduz a negociação para a decisão.",I:"Vende pelo relacionamento, pelo entusiasmo e pela capacidade de persuadir.",S:"Vende pela confiança construída ao longo do tempo e pelo bom atendimento.",C:"Vende pelos dados, pela argumentação técnica e pela segurança das informações."}],
+["Organização e planejamento",{D:"Planeja o essencial e prefere agir rápido, ajustando o rumo pelo caminho.",I:"Improvisa com facilidade e tende a precisar de apoio para manter agenda e detalhes.",S:"Segue rotinas e planos em etapas, com constância e sem pressa.",C:"Planeja com método, organiza processos e antecipa riscos."}],
+["Relacionamentos",{D:"Valoriza lealdade e resultado e pode ter menos paciência para conversas longas.",I:"Cultiva muitas relações, é sociável e gosta de estar em grupo.",S:"Cultiva poucas relações, profundas e duradouras, com forte lealdade.",C:"Seleciona com cuidado as relações e valoriza respeito, previsibilidade e coerência."}],
+["Reação sob pressão",{D:"Sob pressão, acelera, centraliza decisões e tende a cobrar mais do time.",I:"Sob pressão, fala mais, promete demais e pode se dispersar.",S:"Sob pressão, evita o confronto, guarda o desconforto e cede para manter a paz.",C:"Sob pressão, se fecha, analisa em excesso e aumenta o controle."}],
+["Relação com mudanças",{D:"Abraça mudanças que tragam resultado e questiona as que parecem lentas ou burocráticas.",I:"Recebe bem as novidades e contagia o grupo, mas pode abandonar o antigo cedo demais.",S:"Prefere mudanças graduais, bem explicadas e com apoio.",C:"Aceita mudanças quando entende os critérios e o impacto, e resiste às que parecem sem fundamento."}],
+["Desempenho de tarefas",{D:"Entrega com rapidez e foco, mas pode atropelar etapas e detalhes.",I:"Entrega melhor em tarefas variadas e com interação, e pode ter dificuldade de concluir o que é repetitivo.",S:"Entrega com consistência e cuidado, no seu ritmo, e rende mais em tarefas previsíveis.",C:"Entrega com alta qualidade e precisão, ainda que demore mais por revisar tudo."}],
+["Forma como busca resultados",{D:"Busca resultados pelo domínio da situação, pela iniciativa e pelo poder de decisão.",I:"Busca resultados pela influência, pela rede de contatos e pela persuasão.",S:"Busca resultados pela persistência, pela cooperação e pela continuidade.",C:"Busca resultados pelo controle, pela exatidão e pela especialização."}],
+["Fatores de afastamento",{D:"Afasta-se diante de falta de objetividade, ineficiência e excesso de regras.",I:"Afasta-se diante de rotina, isolamento e falta de reconhecimento.",S:"Afasta-se diante de pressa, conflitos abertos e mudanças bruscas.",C:"Afasta-se diante de improviso, erros evitáveis e falta de clareza."}],
+["Valoriza os outros por",{D:"Valoriza as pessoas pela capacidade de entregar resultado e pela franqueza.",I:"Valoriza as pessoas pela simpatia, pela energia e pela contribuição ao clima.",S:"Valoriza as pessoas pela lealdade, pela cooperação e pela confiabilidade.",C:"Valoriza as pessoas pela competência técnica, pela precisão e pelo cumprimento de regras."}],
+["Necessidades básicas",{D:"Precisa de liberdade de ação, de metas claras e de domínio sobre a situação.",I:"Precisa de ser notado, de contato com pessoas e de liberdade para se expressar.",S:"Precisa de segurança, de sentimento de pertencimento e de tempo para se adaptar.",C:"Precisa de informações completas, de previsibilidade e de padrões definidos."}]];
+</script>
+<script>
 /* ===== ESTADO E TELAS ===== */
 var app=document.getElementById("app");
 var S={view:"intro",i:0,info:{nome:"",cargo:"",empresa:"",email:""},ans:[],t0:0,res:null};
@@ -138,21 +235,24 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function order(i){var o=[0,1,2,3],r=(i*3)%4;o=o.slice(r).concat(o.slice(0,r));if(i%2)o.reverse();return o}
 function toIntro(){
  app.innerHTML='<div class="card soft"><h1>Teste de Perfil Comportamental e Liderança</h1><p>Este teste mapeia o seu estilo comportamental (modelo DISC) e como ele aparece na liderança. O resultado serve de ponto de partida para a mentoria: ele indica tendências, não rótulos.</p></div>'+
- '<div class="card"><h2>Como responder</h2><ul class="clean"><li>São 20 blocos com 4 frases cada, em cerca de 10 a 15 minutos.</li><li>Em cada bloco, dê <b>4</b> para a frase que mais combina com você, <b>3</b> para a segunda, <b>2</b> para a terceira e <b>1</b> para a que menos combina.</li><li>Não repita números dentro do mesmo bloco.</li><li>Responda como você é de fato, e não como gostaria de ser. Não existe perfil melhor ou pior.</li><li>Os blocos 15 a 20 tratam de como você reage sob pressão.</li></ul></div>'+
+ '<div class="card"><h2>Como responder</h2><ul class="clean"><li>São 26 blocos com 4 frases cada e uma etapa final com 8 afirmações, em cerca de 15 a 20 minutos.</li><li>Em cada bloco, dê <b>4</b> para a frase que mais combina com você, <b>3</b> para a segunda, <b>2</b> para a terceira e <b>1</b> para a que menos combina.</li><li>Não repita números dentro do mesmo bloco.</li><li>Responda como você é de fato, e não como gostaria de ser. Não existe perfil melhor ou pior.</li><li>Os blocos 15 a 20 tratam de como você reage sob pressão, e os blocos 21 a 26, do que o seu cargo espera de você.</li></ul></div>'+
  '<div class="card"><h2>Seus dados</h2><div class="row"><div class="field"><label for="n">Nome</label><input id="n" autocomplete="name"></div><div class="field"><label for="c">Cargo</label><input id="c"></div><div class="field"><label for="e">Empresa</label><input id="e"></div><div class="field"><label for="m">Seu e-mail (opcional)</label><input id="m" type="email" autocomplete="email"></div></div><p class="note">As respostas ficam apenas neste navegador e não são enviadas nem guardadas por esta página. Ao final, você verá um resumo, poderá salvar PDFs e enviar o relatório analítico à KGR por e-mail. Ao enviá-lo, você concorda em compartilhar seus resultados com a KGR para fins de desenvolvimento.</p><button class="btn" id="go">Iniciar teste</button></div>';
- document.getElementById("go").onclick=function(){S.info={nome:document.getElementById("n").value.trim(),cargo:document.getElementById("c").value.trim(),empresa:document.getElementById("e").value.trim(),email:document.getElementById("m").value.trim()};S.ans=B.map(function(){return [null,null,null,null]});S.i=0;S.t0=Date.now();S.view="test";render()};
+ document.getElementById("go").onclick=function(){S.info={nome:document.getElementById("n").value.trim(),cargo:document.getElementById("c").value.trim(),empresa:document.getElementById("e").value.trim(),email:document.getElementById("m").value.trim()};S.ans=B.map(function(){return [null,null,null,null]});S.lik=LIK.map(function(){return null});S.i=0;S.t0=Date.now();S.view="test";render()};
 }
+var TOT=B.length+1;
 function toTest(){
- var i=S.i,b=B[i],o=order(i),a=S.ans[i];
- var parte=i<PART1?"Parte 1: como você lidera no dia a dia":"Parte 2: como você reage sob pressão";
- var h='<div class="meta"><span>'+parte+'</span><span>Bloco '+(i+1)+' de '+B.length+'</span></div><div class="bar"><i style="width:'+(i/B.length*100)+'%"></i></div><div class="card"><div class="stem">'+esc(b[0])+'</div><div class="legend">Dê 4 à frase que mais combina com você e 1 à que menos combina. Não repita números.</div>';
+ var i=S.i;if(i>=B.length){toLik();return}
+ var b=B[i],o=order(i),a=S.ans[i];
+ var parte=i<PART1?"Parte 1: como você lidera no dia a dia":i<PART1+6?"Parte 2: como você reage sob pressão":"Parte 3: o que o seu cargo espera de você";
+ var leg=i>=PART1+6?"Dê 4 à frase que mais descreve o que esperam de você e 1 à que menos descreve. Não repita números.":"Dê 4 à frase que mais combina com você e 1 à que menos combina. Não repita números.";
+ var h='<div class="meta"><span>'+parte+'</span><span>Bloco '+(i+1)+' de '+B.length+'</span></div><div class="bar"><i style="width:'+(i/TOT*100)+'%"></i></div><div class="card"><div class="stem">'+esc(b[0])+'</div><div class="legend">'+leg+'</div>';
  o.forEach(function(k,pos){
   h+='<div class="it"><p>'+esc(b[k+1])+'</p><div class="rk" role="group" aria-label="Nota da frase '+(pos+1)+'">';
   for(var r=4;r>=1;r--)h+='<button type="button" data-k="'+k+'" data-r="'+r+'" aria-pressed="'+(a[k]===r)+'" aria-label="Nota '+r+'">'+r+'</button>';
   h+='</div></div>';
  });
  var ok=a.every(function(x){return x!==null});
- h+='</div><div class="row" style="justify-content:space-between"><button class="btn sec" id="bk"'+(i?'':' disabled')+'>Voltar</button><button class="btn" id="nx"'+(ok?'':' disabled')+'>'+(i==B.length-1?'Ver meu resultado':'Próximo')+'</button></div>';
+ h+='</div><div class="row" style="justify-content:space-between"><button class="btn sec" id="bk"'+(i?'':' disabled')+'>Voltar</button><button class="btn" id="nx"'+(ok?'':' disabled')+'>Próximo</button></div>';
  app.innerHTML=h;
  app.querySelectorAll(".rk button").forEach(function(btn){btn.onclick=function(){
   var k=+btn.dataset.k,r=+btn.dataset.r;
@@ -161,31 +261,73 @@ function toTest(){
   var f=app.querySelector('.rk button[data-k="'+k+'"][data-r="'+r+'"]');if(f)f.focus();
  }});
  document.getElementById("bk").onclick=function(){S.i--;render()};
- document.getElementById("nx").onclick=function(){if(i==B.length-1){S.res=calc();S.view="res"}else S.i++;render();window.scrollTo(0,0)};
+ document.getElementById("nx").onclick=function(){S.i++;render();window.scrollTo(0,0)};
+}
+function toLik(){
+ var h='<div class="meta"><span>Parte 4: como você se vê</span><span>Última etapa</span></div><div class="bar"><i style="width:'+(B.length/TOT*100)+'%"></i></div><div class="card"><div class="stem">Quanto você concorda com cada frase?</div><div class="legend">1 = discordo totalmente, 5 = concordo totalmente.</div>';
+ LIK.forEach(function(q,k){
+  h+='<div class="it"><p>'+esc(q[0])+'</p><div class="rk" role="group" aria-label="Nota da frase '+(k+1)+'">';
+  for(var r=1;r<=5;r++)h+='<button type="button" data-k="'+k+'" data-r="'+r+'" aria-pressed="'+(S.lik[k]===r)+'" aria-label="Nota '+r+'">'+r+'</button>';
+  h+='</div></div>';
+ });
+ var ok=S.lik.every(function(x){return x!==null});
+ h+='</div><div class="row" style="justify-content:space-between"><button class="btn sec" id="bk">Voltar</button><button class="btn" id="nx"'+(ok?'':' disabled')+'>Ver meu resultado</button></div>';
+ app.innerHTML=h;
+ app.querySelectorAll(".rk button").forEach(function(btn){btn.onclick=function(){
+  var k=+btn.dataset.k,r=+btn.dataset.r;S.lik[k]=r;render();
+  var f=app.querySelector('.rk button[data-k="'+k+'"][data-r="'+r+'"]');if(f)f.focus();
+ }});
+ document.getElementById("bk").onclick=function(){S.i--;render()};
+ document.getElementById("nx").onclick=function(){S.res=calc();S.view="res";render();window.scrollTo(0,0)};
 }
 function render(){if(S.view=="intro")toIntro();else if(S.view=="test")toTest();else toRes()}
 </script>
 
 <script>
 /* ===== CÁLCULO ===== */
+function cl(x){return Math.max(0,Math.min(100,x))}
+function lv6(v){return v>=83?"Muito alto":v>=67?"Alto":v>=50?"Normal alto":v>=33?"Normal baixo":v>=17?"Baixo":"Muito baixo"}
+function talHits(xv,yv){
+ xv=Math.max(-58,Math.min(58,xv));yv=Math.max(-58,Math.min(58,yv));
+ var X=290+5*xv,Y=165-2.6*yv,res=[];
+ for(var t=1;t<=13;t++){var e=ELL[t],dx=X-e[0],dy=Y-e[1],d=Math.sqrt(dx*dx+dy*dy)||0.001,co=dx/d,si=dy/d,
+  rho=1/Math.sqrt(co*co/(e[2]*e[2])+si*si/(e[3]*e[3])),inside=(dx*dx)/(e[2]*e[2])+(dy*dy)/(e[3]*e[3])<=1,g=inside?-1:d-rho;
+  res.push({t:t,g:g})}
+ res.sort(function(a,b){return a.g-b.g});
+ var hits=res.filter(function(h){return h.g<=78}).slice(0,5);
+ if(!hits.length)hits=[res[0]];
+ return {X:X,Y:Y,hits:hits}}
 function calc(){
- var nat={D:0,I:0,S:0,C:0},pr={D:0,I:0,S:0,C:0};
- B.forEach(function(b,i){F.forEach(function(f,k){(i<PART1?nat:pr)[f]+=S.ans[i][k]})});
- /* S.ans guarda a nota pelo índice da alternativa (D,I,S,C), na mesma ordem de F */
- var tn=PART1*10,tp=(B.length-PART1)*10,pn={},pp={};
- F.forEach(function(f){pn[f]=nat[f]/tn*100;pp[f]=pr[f]/tp*100});
+ var nat={D:0,I:0,S:0,C:0},pr={D:0,I:0,S:0,C:0},dm={D:0,I:0,S:0,C:0},i;
+ B.forEach(function(b,i){F.forEach(function(f,k){(i<PART1?nat:i<PART1+6?pr:dm)[f]+=S.ans[i][k]})});
+ var tn=PART1*10,tp=60,pn={},pp={},pe={};
+ F.forEach(function(f){pn[f]=nat[f]/tn*100;pp[f]=pr[f]/tp*100;pe[f]=dm[f]/60*100});
  var rank=F.slice().sort(function(a,b){return pn[b]-pn[a]});
  var rankP=F.slice().sort(function(a,b){return pp[b]-pp[a]});
  var shift=F.reduce(function(s,f){return s+Math.abs(pn[f]-pp[f])},0)/2;
+ var dist=F.reduce(function(s,f){return s+Math.abs(pn[f]-pe[f])},0)/2;
+ /* competências de liderança (8) */
  var comp=COMP.map(function(c){var w=0;for(var f in c[1])w+=c[1][f]*pn[f];return {n:c[0],a:c[2],v:Math.max(0,Math.min(100,Math.round((w-12)/24*100)))}});
- var flags=[];
- var min=(Date.now()-S.t0)/60000;
- if(min<3)flags.push("Tempo de resposta muito curto ("+min.toFixed(1).replace(".",",")+" min). Vale confirmar o resultado em conversa.");
+ /* radar de 21 competências */
+ var comp21=C21.map(function(c){var w=0;for(var f in c[1])w+=c[1][f]*pn[f];return {n:c[0],d:c[2],v:cl(Math.round((w-12)/22*100))}});
+ /* índices KGR */
+ var vals=F.map(function(f){return pn[f]}),sp=Math.max.apply(null,vals)-Math.min.apply(null,vals);
+ var lk=0;LIK.forEach(function(q,k){var v=S.lik[k];lk+=q[1]?6-v:v});
+ var ab=pn.I+pn.D*.6+pn.S*.5+pn.C*.2;
+ var v={iem:cl(dist*4),ip:cl((lk-8)/32*100),fx:cl(.5*cl(100-sp*100/30)+.5*cl((ab-45)/25*100)),en:cl(((pn.D+pn.I*.8+pn.S*.4+pn.C*.3)-50)/25*100),inc:cl(((pn.D+pn.I)-30)/40*100)};
+ var vv=[v.iem,v.ip,v.fx,v.en,v.inc];
+ var idx=IDX.map(function(d,k){var x=Math.round(vv[k]);return {s:d.s,n:d.n,def:d.def,v:x,lv:lv6(x),txt:d.t[x<33?0:x<67?1:2]}});
+ /* mapa de talentos */
+ var tal=talHits(((pn.S+pn.C)-(pn.D+pn.I))*1.5,((pn.I+pn.S)-(pn.D+pn.C))*1.5);
+ var talP=talHits(((pp.S+pp.C)-(pp.D+pp.I))*1.5,((pp.I+pp.S)-(pp.D+pp.C))*1.5);
+ /* validade */
+ var flags=[],min=(Date.now()-S.t0)/60000;
+ if(min<4)flags.push("Tempo de resposta muito curto ("+min.toFixed(1).replace(".",",")+" min). Vale confirmar o resultado em conversa.");
  var pats={};B.forEach(function(b,i){var key=S.ans[i].join("");pats[key]=(pats[key]||0)+1});
  var mx=Math.max.apply(null,Object.keys(pats).map(function(k){return pats[k]}));
  if(mx>=B.length*0.6)flags.push("Padrão de respostas muito repetitivo. Vale confirmar o resultado em conversa.");
  if(pn[rank[0]]>=38)flags.push("Perfil muito concentrado em um único fator. Valide com exemplos reais de comportamento.");
- return {nat:nat,pr:pr,pn:pn,pp:pp,rank:rank,rankP:rankP,shift:shift,comp:comp,flags:flags,min:min};
+ return {nat:nat,pr:pr,dm:dm,pn:pn,pp:pp,pe:pe,rank:rank,rankP:rankP,shift:shift,dist:dist,comp:comp,comp21:comp21,idx:idx,tal:tal,talP:talP,flags:flags,min:min};
 }
 function lvl(p){return p>=33?"Muito alto":p>=28?"Alto":p>=22?"Médio":p>=17?"Baixo":"Muito baixo"}
 function fmt(x){return x.toFixed(1).replace(".",",")}
@@ -234,14 +376,14 @@ Doc.prototype.para=function(s,o){o=o||{};var size=o.size||10,x=o.x||this.M,w=o.w
  this.wrap(s,size,o.bold,w).forEach(function(ln){self.ensure(lh);self.y-=lh;self.text(x,self.y+size*0.28,ln,size,o.bold,o.color)});
  this.y-=(o.gap===undefined?4:o.gap)};
 Doc.prototype.h1=function(s){this.ensure(40);this.y-=6;this.para(s,{size:19,bold:true,color:PET,gap:6})};
-Doc.prototype.h2=function(s){this.ensure(50);this.y-=10;this.para(s,{size:13,bold:true,color:PET,gap:4})};
-Doc.prototype.h3=function(s){this.ensure(30);this.y-=4;this.para(s,{size:10.5,bold:true,gap:2})};
+Doc.prototype.h2=function(s){this.ensure(70);this.y-=10;this.para(s,{size:13,bold:true,color:PET,gap:4})};
+Doc.prototype.h3=function(s){this.ensure(48);this.y-=4;this.para(s,{size:10.5,bold:true,gap:2})};
 Doc.prototype.bullets=function(a,size){var self=this;size=size||10;a.forEach(function(t){
  var lines=self.wrap(t,size,false,self.cw-14),lh=size*1.45;
  lines.forEach(function(ln,k){self.ensure(lh);self.y-=lh;if(!k)self.text(self.M+2,self.y+size*0.28,"-",size,true,PET);self.text(self.M+14,self.y+size*0.28,ln,size,false)});
  self.y-=2});this.y-=2};
-Doc.prototype.bar=function(label,pct,c,val){this.ensure(20);this.y-=17;
- this.text(this.M,this.y+3,label,10,true);
+Doc.prototype.bar=function(label,pct,c,val,bold){this.ensure(20);this.y-=17;
+ this.text(this.M,this.y+3,label,10,bold!==false,bold===false?CMUTE:undefined);
  var x=this.M+190,w=190;this.rect(x,this.y,w,10,CINZA);this.rect(x,this.y,Math.max(1,w*Math.min(1,pct/40)),10,c);
  this.text(x+w+8,this.y+2,val,9.5,false);this.y-=3};
 Doc.prototype.table=function(widths,head,rows,size){
@@ -254,6 +396,21 @@ Doc.prototype.table=function(widths,head,rows,size){
   var x=self.M;cells.forEach(function(c,i){L[i].forEach(function(ln,k){self.text(x+pad,top-pad-size*0.95-k*lh,ln,size,hd,hd?BRANCO:GRAF)});x+=widths[i]});
   self.y=top-h};
  row(head,true,false);rows.forEach(function(r,i){row(r,false,i%2==1)});this.y-=8};
+function fx2(n){return n.toFixed(2)}
+Doc.prototype.line=function(x1,y1,x2,y2,c,w){this.c.push("q "+rgb(c)+" RG "+(w||0.5)+" w "+fx2(x1)+" "+fx2(y1)+" m "+fx2(x2)+" "+fx2(y2)+" l S Q")};
+Doc.prototype.poly=function(pts,fill,stroke,w){var s="q ";if(fill)s+=rgb(fill)+" rg ";if(stroke)s+=rgb(stroke)+" RG "+(w||0.8)+" w ";
+ pts.forEach(function(p,i){s+=fx2(p[0])+" "+fx2(p[1])+(i?" l ":" m ")});
+ s+="h "+(fill&&stroke?"B":fill?"f":"S")+" Q";this.c.push(s)};
+Doc.prototype.ell=function(cx,cy,rx,ry,fill,stroke,w){var k=0.5523,s="q ";
+ if(fill)s+=rgb(fill)+" rg ";if(stroke)s+=rgb(stroke)+" RG "+(w||0.8)+" w ";
+ s+=fx2(cx+rx)+" "+fx2(cy)+" m "+
+ fx2(cx+rx)+" "+fx2(cy+k*ry)+" "+fx2(cx+k*rx)+" "+fx2(cy+ry)+" "+fx2(cx)+" "+fx2(cy+ry)+" c "+
+ fx2(cx-k*rx)+" "+fx2(cy+ry)+" "+fx2(cx-rx)+" "+fx2(cy+k*ry)+" "+fx2(cx-rx)+" "+fx2(cy)+" c "+
+ fx2(cx-rx)+" "+fx2(cy-k*ry)+" "+fx2(cx-k*rx)+" "+fx2(cy-ry)+" "+fx2(cx)+" "+fx2(cy-ry)+" c "+
+ fx2(cx+k*rx)+" "+fx2(cy-ry)+" "+fx2(cx+rx)+" "+fx2(cy-k*ry)+" "+fx2(cx+rx)+" "+fx2(cy)+" c h "+
+ (fill&&stroke?"B":fill?"f":"S")+" Q";this.c.push(s)};
+Doc.prototype.ctext=function(cx,y,s,size,bold,c){this.text(cx-sw(clean(s),size,bold)/2,y,s,size,bold,c)};
+function mixc(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]}
 Doc.prototype.bytes=function(){
  var n=this.pgs.length,o=[],logo=atob(LOGO_JPG),i;
  o[1]="<< /Type /Catalog /Pages 2 0 R >>";
@@ -300,37 +457,99 @@ function buildResumo(){var c=ctx(),r=c.r,d=new Doc();
  d.para("Leve este resumo para a sua conversa de mentoria. Ele mostra tendências de comportamento declaradas por você, e não um rótulo. O relatório analítico completo fica com a sua mentora na KGR.");
  return d.bytes()}
 
+var CLARO=[208,226,236],CGRID=[200,208,214],CMUTE=[93,102,112];
+function drawMap(d,r){
+ var s=0.75,w=640*s,h=340*s;d.ensure(h+44);
+ var x0=d.M,y0=d.y;
+ function X(a){return x0+a*s}function Y(b){return y0-b*s}
+ d.rect(x0,y0-h,w,h,[250,251,252]);
+ d.line(X(20),Y(165),X(620),Y(165),[150,160,168],0.8);
+ [[-40,90],[-20,190],[0,290],[20,385],[40,480],[60,575]].forEach(function(t){d.text(X(t[1])-6,Y(182)-6,String(t[0]),7.5,false,CMUTE)});
+ var hit={};r.tal.hits.forEach(function(h){hit[h.t]=1});
+ for(var t=1;t<=13;t++){var e=ELL[t],on=hit[t];
+  d.ell(X(e[0]),Y(e[1]),e[2]*s,e[3]*s,on?CLARO:null,on?PET:[160,168,175],on?1.3:0.8);
+  d.ctext(X(e[0]),Y(e[1])-5,String(t),13,true,on?PET:[150,158,165])}
+ d.ell(X(r.tal.X),Y(r.tal.Y),78*s,78*s,null,GRAF,0.9);
+ d.ell(X(r.tal.X),Y(r.tal.Y),4.5,4.5,PET,null);
+ d.rect(X(r.talP.X)-4,Y(r.talP.Y)-4,8,8,AMB);
+ d.y=y0-h-4;
+ d.para("Ponto azul-petróleo: dia a dia. Quadrado âmbar: sob pressão. Círculo: raio de atuação, com os talentos tocados em destaque.",{size:8,color:CMUTE,gap:0});
+ d.para("Eixo horizontal: ritmo, com ativo à esquerda e ponderado à direita. Eixo vertical: foco, com pessoas acima e tarefas abaixo.",{size:8,color:CMUTE,gap:6});
+}
+function drawRadar(d,r){
+ var n=21,R=104,hh=2*R+64;d.ensure(hh);
+ var cx=d.M+d.cw/2,cy=d.y-hh/2;
+ function pt(i,rr){var a=2*Math.PI*i/n;return [cx+rr*Math.sin(a),cy+rr*Math.cos(a)]}
+ var P=[];for(var i=0;i<n;i++)P.push(pt(i,R*r.comp21[i].v/100));
+ d.poly(P,CLARO,null);
+ [25,50,75,100].forEach(function(g){var p=[];for(var i=0;i<n;i++)p.push(pt(i,R*g/100));d.poly(p,null,CGRID,0.5)});
+ for(i=0;i<n;i++){var q=pt(i,R);d.line(cx,cy,q[0],q[1],CGRID,0.4)}
+ d.poly(P,null,PET,1.4);
+ for(i=0;i<n;i++){d.ell(P[i][0],P[i][1],2,2,PET,null);
+  var b=pt(i,R+9),lab=r.comp21[i].n,wd=sw(lab,7.5,false),x=b[0]<cx-6?b[0]-wd:b[0]>cx+6?b[0]:b[0]-wd/2;
+  d.text(x,b[1]-3,lab,7.5,false,GRAF)}
+ [25,50,75].forEach(function(g){d.text(cx+2,cy+R*g/100-2,String(g),6.5,false,CMUTE)});
+ d.y-=hh;
+}
+function drawGauge(d,x){
+ d.ensure(92);d.y-=14;
+ d.text(d.M,d.y,x.n,10.5,true,PET);
+ var rt=x.v+" | "+x.lv;d.text(d.M+d.cw-sw(rt,10,true),d.y,rt,10,true);
+ d.y-=8;var seg=(d.cw-10)/6,top=d.y;
+ for(var k=0;k<6;k++)d.rect(d.M+k*(seg+2),top-9,seg,9,mixc([205,225,235],PET,k/5));
+ d.rect(d.M+d.cw*x.v/100-1.5,top-13,3,17,GRAF);
+ d.y=top-20;
+ d.para(x.def+" "+x.txt,{size:9,gap:6});
+}
+function descPerfil(dim,p1,p2){var a=dim[1][p1],b=dim[1][p2];return a+" Como traço complementar, "+b.charAt(0).toLowerCase()+b.slice(1)}
 function buildAnalitico(){var c=ctx(),r=c.r,d=new Doc(),P=c.P,Q=c.Q;
  d.h1("Relatório analítico de perfil comportamental e liderança");
  d.para("Participante: "+identLinha()+(S.info.email?" | "+S.info.email:""),{bold:true});
- d.para("Data: "+hoje()+" | Elaborado por KGR Consultoria | Instrumento KGR de perfil e liderança, versão piloto 1.0",{size:9,color:[93,102,112]});
- d.h2("1. Resumo executivo");
+ d.para("Data: "+hoje()+" | Elaborado por KGR Consultoria | Instrumento KGR de perfil e liderança, versão piloto 1.1",{size:9,color:CMUTE});
+ d.h2("1. Perfis predominantes");
+ d.ensure(78);var top=d.y,bx=(d.cw-16)/3;
+ [["1º predominante",NOME[c.p1]+" ("+c.p1+")",fmt(r.pn[c.p1])+"% | "+lvl(r.pn[c.p1])],
+  ["2º predominante",NOME[c.p2]+" ("+c.p2+")",fmt(r.pn[c.p2])+"% | "+lvl(r.pn[c.p2])],
+  ["Combinação",PERFNAME[c.p1]+" + "+PERFNAME[c.p2],"Estilo "+LID[c.p1].toLowerCase()+", apoio "+LID[c.p2].toLowerCase()]].forEach(function(t,k){
+  var x=d.M+k*(bx+8);d.rect(x,top-62,bx,62,CINZA);d.text(x+8,top-16,t[0],8.5,false,CMUTE);d.text(x+8,top-33,t[1],11,true,PET);d.text(x+8,top-49,t[2],8.5,false)});
+ d.y=top-72;
+ F.forEach(function(f){d.bar(NOME[f]+" ("+f+") | dia a dia",r.pn[f],FCOR[f],fmt(r.pn[f])+"% | "+lvl(r.pn[f]));
+  d.bar("sob pressão",r.pp[f],mixc(FCOR[f],BRANCO,.5),fmt(r.pp[f])+"%",false)});
+ d.para("Média esperada: 25% por fator. Percentual do total de pontos distribuídos em cada momento.",{size:8,color:CMUTE});
+ d.h2("2. Resumo executivo");
  d.para(c.resumo+" "+P.essencia);
  d.h3("Recomendações prioritárias");d.bullets(P.mentoria);
  if(r.flags.length){d.h3("Atenção à validade");d.bullets(r.flags)}
- d.h2("2. Contexto e objetivo");
- d.para("Questionário de ranqueamento forçado com 20 blocos de 4 frases. Os blocos 1 a 14 medem o comportamento no dia a dia e os blocos 15 a 20, a reação sob pressão. Objetivo: apoiar a mentoria de liderança e o desenvolvimento de talentos no pilar Pessoas. Tempo de resposta: "+fmt(r.min)+" min.");
- d.h2("3. Diagnóstico");
- d.h3("Perfil por fator");
- d.table([120,85,85,85,108],["Fator","Dia a dia","Nível","Sob pressão","Pontos (dia/pressão)"],
-  F.map(function(f){return [NOME[f]+" ("+f+") | "+LID[f],fmt(r.pn[f])+"%",lvl(r.pn[f]),fmt(r.pp[f])+"%",r.nat[f]+" / "+r.pr[f]]}),9);
- var tf=r.pn.D+r.pn.C,pe=r.pn.I+r.pn.S,at=r.pn.D+r.pn.I,rf=r.pn.S+r.pn.C;
- d.para("Foco: "+Math.round(tf/(tf+pe)*100)+"% em tarefas e "+Math.round(pe/(tf+pe)*100)+"% em pessoas. Ritmo: "+Math.round(at/(at+rf)*100)+"% ativo e rápido e "+Math.round(rf/(at+rf)*100)+"% ponderado e cuidadoso.");
- d.h3("Estilo de liderança: "+LID[c.p1]+" (apoio: "+LID[c.p2]+")");
+ d.ensure(400);d.h2("3. Mapa de talentos");
+ d.para("O ponto mostra a área de melhor atuação e o círculo, a zona de conforto. Os números tocados pelo círculo indicam os talentos profissionais.",{size:9.5});
+ drawMap(d,r);
+ d.h3("Talentos em destaque");
+ r.tal.hits.forEach(function(h){d.para(h.t+". "+TALN[h.t]+": "+TALD[h.t],{size:9.5,gap:3})});
+ d.ensure(380);d.h2("4. Gráfico de competências");
+ d.para("Índice de 0 a 100 calculado a partir do perfil. Indica tendência natural, e não desempenho, e deve ser validado com exemplos reais.",{size:9.5});
+ drawRadar(d,r);
+ var cs=r.comp21.slice().sort(function(a,b){return b.v-a.v});
+ d.table([112,38,78,255],["Competência","Índice","Leitura","O que indica"],cs.map(function(x){return [x.n,String(x.v),leitura(x.v),x.d]}),8.5);
+ d.h2("5. Índices comportamentais");
+ d.para("Escala KGR de 0 a 100, dividida em seis faixas iguais: muito baixo, baixo, normal baixo, normal alto, alto e muito alto. Os índices são estimados a partir das respostas do teste e estão em calibração.",{size:9.5});
+ r.idx.forEach(function(x){drawGauge(d,x)});
+ d.ensure(150);d.h2("6. Descrição do perfil profissional");
+ d.para("Combina o perfil predominante ("+PERFNAME[c.p1]+") com o traço de apoio ("+PERFNAME[c.p2]+").",{size:9.5});
+ DESC.forEach(function(dim){d.h3(dim[0]);d.para(descPerfil(dim,c.p1,c.p2),{size:9.5,gap:2})});
+ d.h2("7. Estilo de liderança e comportamento sob pressão");
+ d.para("Estilo "+LID[c.p1].toLowerCase()+" (apoio: "+LID[c.p2].toLowerCase()+").",{bold:true});
  d.para("Pontos fortes: "+P.fortes.join("; ")+".");
  d.para("Pontos de atenção: "+P.atencao.join("; ")+".");
  d.para("Motivação: "+P.motiva+" Feedback: "+P.feedback);
- d.para("Traço de apoio ("+LID[c.p2]+"): "+Q.essencia);
- d.h3("Comportamento sob pressão");
- d.para("Predomina "+NOME[c.pp1]+" ("+fmt(r.pp[c.pp1])+"%). Variação em relação ao dia a dia: "+leituraAdapt(r.shift)+" ("+fmt(r.shift)+" p.p.). Sinal de alerta do perfil "+LID[c.pp1]+": "+PERFIL[c.pp1].atencao[0]+".");
- d.h3("Afinidade com competências de liderança");
- d.para("Índice de 0 a 100 calculado a partir do perfil. Indica tendência natural, e não desempenho. Validar com exemplos reais.",{size:8.5,color:[93,102,112]});
- d.table([250,80,153],["Competência","Índice","Leitura"],c.cs.map(function(x){return [x.n,String(x.v),leitura(x.v)]}),9);
- d.h2("4. Recomendações");
+ d.para("Sob pressão predomina "+NOME[c.pp1]+" ("+fmt(r.pp[c.pp1])+"%). Variação em relação ao dia a dia: "+leituraAdapt(r.shift)+" ("+fmt(r.shift)+" p.p.). Sinal de alerta do perfil "+LID[c.pp1]+": "+PERFIL[c.pp1].atencao[0]+".");
+ d.para("Diferença entre o perfil natural e o que o cargo exige: "+fmt(r.dist)+" p.p.");
+ d.h3("Competências de liderança a desenvolver");
+ d.bullets(c.fracas.map(function(x){return x.n+" ("+x.v+"): "+x.a}));
+ d.h2("8. Recomendações");
  var rec=P.mentoria.map(function(t,i){return [t,"Participante, com apoio da mentora",["30 dias","60 dias","90 dias"][i],i<2?"Alta":"Média"]});
- c.fracas.forEach(function(x){rec.push([x.n+" ("+x.v+"): "+x.a,"Participante e gestor","90 dias","Média"])});
+ c.fracas.forEach(function(x){rec.push([x.n+": "+x.a,"Participante e gestor","90 dias","Média"])});
  d.table([233,110,60,80],["Ação","Responsável sugerido","Prazo","Prioridade"],rec,9);
- d.h2("5. Plano de ação e próximos passos");
+ d.h2("9. Plano de ação e próximos passos");
  d.table([233,110,60,80],["Ação","Responsável","Prazo","Status"],[
   ["Devolutiva do relatório com o participante","Mentora KGR","7 dias","A iniciar"],
   ["Validar as hipóteses com exemplos reais de comportamento","Mentora e participante","14 dias","A iniciar"],
@@ -338,21 +557,24 @@ function buildAnalitico(){var c=ctx(),r=c.r,d=new Doc(),P=c.P,Q=c.Q;
   ["Reavaliar a evolução e revisitar o perfil","Mentora KGR","90 dias","A iniciar"]],9);
  d.h3("Perguntas para a devolutiva");
  d.bullets([P.pergunta,Q.pergunta,"Em que situação recente o seu estilo ajudou o time, e em qual atrapalhou?","O que as pessoas ao seu redor diriam sobre a sua forma de liderar sob pressão?"]);
- d.h2("6. Anexos");
+ d.h2("10. Anexos");
  d.h3("Metodologia e limites");
- d.para("Cada bloco distribui as notas 4, 3, 2 e 1 entre quatro frases, cada uma associada a um fator DISC. O percentual de cada fator é a soma de seus pontos dividida pelo total distribuído. Referência de nível: abaixo de 17% muito baixo, até 22% baixo, até 28% médio, até 33% alto e acima disso muito alto. As competências combinam os percentuais com pesos definidos pela KGR. O instrumento está em versão piloto, sem validação psicométrica formal, e deve ser usado para desenvolvimento, nunca como critério único para decisões de contratação, promoção ou desligamento.",{size:9});
+ d.para("O teste tem 26 blocos de ranqueamento forçado, com quatro frases cada, e 8 afirmações de autoavaliação. Em cada bloco, o participante distribui as notas 4, 3, 2 e 1, e cada frase está associada a um fator DISC. Blocos 1 a 14: comportamento no dia a dia. Blocos 15 a 20: reação sob pressão. Blocos 21 a 26: o que o cargo espera. O percentual de cada fator é a soma de seus pontos dividida pelo total distribuído. Referência de nível: abaixo de 17% muito baixo, até 22% baixo, até 28% médio, até 33% alto e acima disso muito alto.",{size:9});
+ d.para("Índices (escala KGR de 0 a 100): IEM é a distância entre o perfil natural e o perfil que o cargo espera, multiplicada por 4. IP vem das 8 afirmações de autoavaliação. Flexibilidade combina o equilíbrio entre os fatores e a abertura da mistura de perfis. Energia de perfil e incitabilidade vêm da mistura dos fatores, com peso maior em Dominância e Influência. Mapa de talentos: o ponto é posicionado pelo ritmo (S e C contra D e I) e pelo foco (I e S contra D e C). As competências combinam os fatores com pesos definidos pela KGR.",{size:9});
+ d.para("O instrumento está em versão piloto, sem validação psicométrica formal, e deve ser usado para desenvolvimento, nunca como critério único para decisões de contratação, promoção ou desligamento.",{size:9});
  d.h3("Notas atribuídas por bloco (D, I, S, C)");
  var rows=[];for(var i=0;i<B.length;i+=2){var a=S.ans[i],b=S.ans[i+1];rows.push([String(i+1),a.join(" "),String(i+2),b.join(" ")])}
  d.table([60,183,60,180],["Bloco","D I S C","Bloco","D I S C"],rows,8.5);
+ d.para("Autoavaliação (afirmações 1 a 8, nota de 1 a 5): "+S.lik.join(" ")+".",{size:9});
  return d.bytes()}
-
 function textoKgr(){var c=ctx(),r=c.r,L=[];
  L.push("Relatório analítico - Teste de Perfil e Liderança (KGR)");
  L.push("Participante: "+identLinha()+(S.info.email?" | "+S.info.email:"")+" | "+hoje());
  L.push("Dia a dia: "+F.map(function(f){return f+" "+fmt(r.pn[f])+"% ("+lvl(r.pn[f])+")"}).join(" | "));
  L.push("Sob pressão: "+F.map(function(f){return f+" "+fmt(r.pp[f])+"%"}).join(" | "));
  L.push("Estilo: "+LID[c.p1]+" (apoio: "+LID[c.p2]+"). Variação sob pressão: "+leituraAdapt(r.shift)+" ("+fmt(r.shift)+" p.p.)");
- L.push("Competências a desenvolver: "+c.fracas.map(function(x){return x.n+" ("+x.v+")"}).join(", "));
+ L.push("Índices: "+r.idx.map(function(x){return x.s+" "+x.v+" ("+x.lv+")"}).join(" | "));
+ L.push("Talentos: "+r.tal.hits.slice(0,3).map(function(h){return TALN[h.t]}).join(", "));
  L.push("Validade: "+(r.flags.length?r.flags.join(" "):"sem alertas")+" Tempo: "+fmt(r.min)+" min.");
  L.push("");L.push("Anexe aqui o PDF do relatório analítico.");return L.join("\n")}
 function textoResumo(){var c=ctx(),r=c.r;
